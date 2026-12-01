@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th" data-standalone="1">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('cpe2423_dig1_theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Escape บทที่ 1 | CPE2423</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* VOICE: อาร์เคดที่อบอุ่น ให้กำลังใจ ไม่ตัดสิน แต่เรียบร้อยแบบงานวิชาการ
+   IDEA: ห้องหนีออก (escape room) ตู้เซฟ 6 ใบ คำตอบคือรหัสเปิดตู้
+   PICTURE: ประตูตู้เซฟวงกลมที่หมุนเปิดเมื่อตอบถูก และเรดาร์ทักษะตอนจบ
+   COLOUR and TYPE: NEO ARCADE ชุดเดียวกับ IoT Maker Quest สีประจำด่าน 6 สี, Kanit หัวข้อและเนื้อหา JetBrains Mono ตัวเลข
+   LAYOUT: ลงทะเบียน → แผนที่ตู้เซฟ + แผงผู้เล่น → briefing → การ์ดโจทย์ → ผล/เรดาร์ */
+:root{--bg:#05060d;--panel:#11131f;--panel2:#1a1d30;--ink:#f2f4ff;--mute:#a9b0d0;--faint:#7c84a8;
+--line:rgba(140,150,255,.16);--line2:rgba(140,150,255,.30);--na:#00f0ff;--nb:#ff2e88;--gold:#ffe14d;
+--c1:#22d3ee;--c2:#a3e635;--c3:#f472b6;--c4:#fb923c;--c5:#a78bfa;--c6:#facc15;--ok:#4ade80;--bad:#fb7185;--onc:#0b0d18;
+--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px -10px rgba(0,0,0,.6);color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f1ff;--panel:#ffffff;--panel2:#fbfaff;--ink:#14122b;--mute:#4a4670;--faint:#5f5a86;
+--line:rgba(80,60,200,.16);--line2:rgba(80,60,200,.30);--na:#0077a8;--nb:#c0186a;--gold:#8a4b00;
+--c1:#0e7490;--c2:#3f6212;--c3:#be185d;--c4:#c2410c;--c5:#6d28d9;--c6:#a16207;--ok:#15803d;--bad:#be123c;--onc:#fff;
+--shadow:0 1px 2px rgba(20,10,60,.08),0 6px 16px -10px rgba(80,60,200,.25);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}body{position:relative}
+body{background:var(--bg);
+color:var(--ink);font:16px/1.55 Kanit,"IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+body::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+.d{font-family:Kanit,sans-serif;font-weight:600}
+.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;white-space:nowrap}
+sub{font-size:.62em}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{position:relative;max-width:1440px;margin:0 auto;padding:clamp(8px,1.8vh,20px) max(2.4vw,10px) 6px;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:clamp(7px,1.4vh,14px);overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow)}
+.btn{min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--c,var(--na))}
+.btn:focus-visible,.ib:focus-visible,.vault:focus-visible,input:focus-visible{outline:3px solid var(--c,var(--na));outline-offset:2px}
+.btn.pri{background:linear-gradient(135deg,var(--c,var(--na)),color-mix(in srgb,var(--c,var(--na)) 70%,var(--nb)));border:0;color:var(--onc)}
+.btn:disabled{opacity:.4;cursor:default}
+.ib{height:42px;min-width:42px;padding:0 11px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px}
+.ib svg{width:20px;height:20px}
+.ib.on{border-color:var(--na);color:var(--na)}
+/* header */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:clamp(36px,6vh,48px);height:clamp(36px,6vh,48px);border-radius:14px;display:grid;place-items:center;flex:none;color:var(--na);border:1px solid var(--line2);background:color-mix(in srgb,var(--na) 16%,var(--panel2))}
+.logo svg{width:28px;height:28px}
+.brand{flex:1 1 300px;display:flex;gap:12px;align-items:center}
+.brand h1{font-size:clamp(19px,min(2.6vw,4.4vh),32px);line-height:1.05;color:var(--ink)}.brand h1 em{font-style:normal;color:var(--na)}
+.brand p{color:var(--mute);font-size:clamp(12px,1.8vh,14px);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.who{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;min-height:42px}
+.ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--onc);background:linear-gradient(135deg,var(--na),var(--nb))}
+.who small{display:block;color:var(--mute);font-size:12px;line-height:1.1}.who b{display:block;font-size:14px;font-weight:400;line-height:1.2;max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* home */
+.route{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;padding:clamp(6px,1.1vh,11px) 14px;overflow:hidden;flex:none;white-space:nowrap}
+.route b{font-weight:600}
+.chip{padding:.2em .65em;border-radius:99px;background:color-mix(in srgb,var(--c,var(--na)) 15%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--na)) 40%,transparent);font-size:14px;white-space:nowrap}
+.ar{color:var(--faint)}
+.home{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,22vw,300px);gap:clamp(8px,1.4vh,14px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vh,14px);min-height:0}
+.vault{all:unset;box-sizing:border-box;cursor:pointer;position:relative;contain:layout paint;min-height:0;padding:clamp(9px,1.7vh,16px);border-radius:18px;background:var(--panel);border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(4px,.9vh,10px);transition:transform .15s;overflow:hidden}
+.vault{border-left:3px solid var(--c)}
+.vault:hover{transform:translateY(-2px);border-color:var(--c)}
+.vault .hd{display:flex;gap:clamp(8px,1.2vw,12px);align-items:center}.vault .hd>.door{width:clamp(38px,9.5vh,76px)!important;flex:none}
+.vault .no{font-size:12px;color:var(--c);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vault h3{font-size:clamp(14px,2.8vh,21px);line-height:1.2}
+.vault .ds{color:var(--mute);font-size:clamp(12px,1.8vh,14px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vault .smp{font-size:clamp(12px,1.8vh,14px);padding:clamp(4px,.8vh,8px) 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.vault .ft{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;line-height:1.2;color:var(--mute);gap:8px;flex-wrap:wrap}
+.stars{color:var(--c);letter-spacing:2px;font-size:16px}
+.lk{display:inline-flex;align-items:center;gap:5px}.lk svg{width:14px;height:14px}
+.vault.locked .hd,.vault.locked .smp,.vault.locked .stars{opacity:.5}
+.side{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);min-height:0}
+.side .panel{padding:clamp(10px,1.6vh,16px)}
+.pfr #bRep{width:100%;margin-top:clamp(6px,1.2vh,12px)}
+.rp{flex:1;min-height:0;display:flex;flex-direction:column}
+.kv{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;font-size:14px;color:var(--mute)}.kv b{color:var(--ink);font-size:16px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--na),var(--nb))}
+.side h3{font-size:17px;margin-bottom:6px}
+.mini{flex:1;min-height:0;display:flex}.mini svg{width:100%;height:100%;display:block}
+.foot{flex:none;text-align:center;color:var(--faint);font-size:12px;line-height:1.5;padding-top:6px;border-top:1px dashed var(--line2)}
+.foot button{background:none;border:0;color:var(--faint);text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+/* modal */
+.ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.ov.on{display:grid}
+.dlg{width:100%;max-width:560px;max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(14px,3vh,24px);position:relative;font-size:calc(var(--k,1)*16px)}
+.dlg.wide{max-width:780px}.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}@media(max-width:640px){.bgrid{grid-template-columns:1fr}}
+.dlg h2{font-size:1.45em;line-height:1.2}
+.dlg .x{position:absolute;top:12px;right:12px}
+.brl{margin:.5em 0 .8em;display:grid;gap:.35em;padding:0;list-style:none}
+.brl li{display:flex;gap:10px;align-items:flex-start;font-size:.92em;line-height:1.45}
+.brl li::before{content:'';flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* gate */
+.gate{background:var(--bg)}.gate .dlg{max-width:440px}
+.f{display:grid;gap:5px;margin-top:12px}
+.f label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.f label small{font-weight:400;color:var(--mute);font-family:"JetBrains Mono",monospace}
+input{font:400 17px Kanit,sans-serif;padding:11px 14px;border-radius:12px;border:2px solid var(--line2);background:color-mix(in srgb,var(--panel2) 60%,transparent);color:var(--ink);width:100%}
+input:focus{outline:none;border-color:var(--c,var(--na))}
+.hint0{font-size:13px;color:var(--mute)}
+.err{color:var(--bad);font-size:14px;min-height:1.3em;margin-top:6px;font-weight:600}
+.gorg{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line2);text-align:center;font-size:13px;line-height:1.55;color:var(--mute)}
+.gfoot{margin-top:6px;font-size:12px;color:var(--faint);text-align:center}
+/* play */
+.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
+.pbar h2{font-size:clamp(18px,2.4vw,24px)}
+.prog{flex:1 1 160px;display:flex;gap:6px}
+.prog i{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.prog i.done{background:var(--c)}.prog i.now{background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 12px var(--c)}
+.stat{font:700 15px "JetBrains Mono",monospace;padding:6px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);white-space:nowrap}
+.stat.combo{color:var(--c)}
+.card{flex:1;min-height:0;overflow:hidden;font-size:calc(var(--k,1)*16px);padding:clamp(12px,2.4vh,28px) clamp(14px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);border-top:4px solid var(--c)}
+.qcol,.qside{min-height:0;overflow:auto}
+.qside{display:flex;flex-direction:column;gap:.6em;border-left:1px dashed var(--line2);padding-left:clamp(12px,2vw,24px)}
+.qside>.door{width:clamp(64px,calc(var(--k,1)*15vh),150px)!important;margin:0 auto;flex:none}
+.qside .hints{margin:0}
+.card .btn{font-size:.95em;min-height:2.6em;padding:.4em 1em}
+@media(max-width:760px){.card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start}.qside{border-left:0;padding-left:0;border-top:1px dashed var(--line2);padding-top:.6em}.qside>.door{display:none}.hint:not(:last-child){display:none}.card .note{display:none}}
+.tag{font-size:.875em;color:var(--c);font-weight:600}
+.q{font-size:calc(var(--k,1)*clamp(18px,min(3vw,3.6vh),28px));margin:4px 0 clamp(8px,1.6vh,16px);line-height:1.45;font-weight:500}
+.q small{font-size:15px}
+.fld{display:grid;gap:3px;margin-bottom:clamp(6px,1.2vh,12px)}
+.fld label{font-size:.92em;color:var(--mute)}
+.fld input{padding:.4em .7em;font:700 calc(var(--k,1)*clamp(17px,2.6vh,21px)) "JetBrains Mono",monospace;text-transform:uppercase}
+.fld input.ok{border-color:var(--ok)}.fld input.bad{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:1.5em;margin:.3em 0 .6em;font-weight:600;font-size:.95em}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.hints{margin-top:10px;display:grid;gap:8px}
+.hint{border-left:3px solid var(--c);padding:.45em .75em;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 10px 10px 0;font-size:.9em;line-height:1.5}
+.sol{padding:.6em .8em;border-radius:12px;border:1px dashed var(--c);font-size:.9em;line-height:1.6}
+.note{font-size:.78em;color:var(--faint);margin-top:.5em}
+.door svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto}
+.door .lid{transform-origin:20px 75px;transition:transform .8s cubic-bezier(.5,0,.3,1)}
+.door.open .lid{transform:perspective(420px) rotateY(-78deg)}
+.door .wheel{transform-origin:75px 75px;transition:transform .55s}
+.door.spin .wheel{transform:rotate(200deg)}
+.door .gold{opacity:0;transition:opacity .5s .3s}.door.open .gold{opacity:1}
+/* result + report */
+.res{flex:1;min-height:0;font-size:calc(var(--k,1)*16px);padding:clamp(12px,2.4vh,30px) clamp(14px,2.4vw,30px);display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px);overflow:auto}
+.reshd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.big{font-size:calc(var(--k,1)*clamp(30px,min(7vw,7vh),56px));color:var(--c);letter-spacing:4px;line-height:1}
+.rep{overflow:hidden}
+.rgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(10px,2vw,20px)}
+.radar{min-height:0;display:flex;flex-direction:column;gap:6px}
+.radar svg{flex:1;min-height:0;width:100%;height:100%;display:block}
+.rx{min-height:0;overflow:auto}
+@media(max-width:780px){.rgrid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.rx{overflow:visible}.rx .hint0{display:none}}
+.lg{display:flex;gap:14px;justify-content:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.rx{display:flex;flex-direction:column;gap:.5em;font-size:calc(var(--k,1)*16px)}.rx .btn{font-size:.95em;min-height:2.6em}.rx h3{font-size:1.1em!important}
+.rx .it{padding:.5em .75em;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);font-size:.9em}
+.rx b{font-weight:600}
+.code{font:700 1em "JetBrains Mono",monospace;padding:10px 12px;border-radius:12px;border:1px dashed var(--na);background:color-mix(in srgb,var(--na) 8%,transparent);word-break:break-all}
+.idcard{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.idcard b{color:var(--ink);font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+textarea{width:100%;min-height:110px;font:14px "JetBrains Mono",monospace;padding:10px;border-radius:12px;border:2px solid var(--line2);background:var(--panel2);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;transition:.3s;z-index:30;padding:10px 18px;border-radius:12px;background:var(--panel2);border:1px solid var(--na);font-weight:600}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.cf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.door .lid,.door .wheel,.vault,.toast{transition:none}.cf{display:none}.fld input.bad{animation:none}}
+@media(max-height:620px){.vault .ds{display:none}}
+@media(max-height:540px){.vault .smp{display:none}.route{display:none}}
+@media(max-width:900px){.home{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.rp{display:none}.side{flex-direction:row}.pf{flex:1;display:flex;align-items:center;gap:14px}.pf h3{display:none}.pfr{flex:1;display:grid;grid-template-columns:auto auto minmax(40px,1fr) auto;gap:6px 14px;align-items:center}.pfr .kv{margin:0;gap:6px}.pfr #bRep{width:auto;margin:0}.route{display:none}}
+@media(max-width:600px){.brand p{display:none}.brand{flex-basis:100%}.top{gap:8px}.acts{width:100%;justify-content:space-between}.ib{height:38px;min-width:38px}.who{min-height:38px}.who b{max-width:9em}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.vault .ds,.vault .smp,.vault .no{display:none}.vault{padding:9px 10px}.vault .hd{gap:8px}.vault h3{font-size:14px}.vault .ft{font-size:11.5px}.stars{font-size:13px;letter-spacing:1px}
+ .pfr{grid-template-columns:1fr 1fr;row-gap:4px}.pfr .bar{display:none}.pfr #bRep{grid-column:1/-1;min-height:38px;padding:6px 12px}.kv b{font-size:14px}
+ .stat{font-size:12.5px;padding:4px 8px}.pbar .btn{min-height:38px;padding:6px 12px}.pbar h2{font-size:16px}.prog{flex-basis:100%;order:9}.foot{font-size:10.5px;line-height:1.4}.foot button{font-size:10.5px}}
+.sx{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;padding:4px 8px;border-radius:999px;color:var(--onc);background:linear-gradient(90deg,var(--na),var(--nb));vertical-align:middle;margin-right:8px}
+.hubb{text-decoration:none;color:inherit}
+.wrap{z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+@media(max-width:600px){.hubt{display:none}}
+@media(max-width:600px){.acts .ib{white-space:nowrap}.acts{flex-wrap:nowrap;gap:6px;justify-content:flex-start}.acts .ib{min-width:38px;padding:0 8px}.acts .who{margin-left:auto;padding-right:8px}.acts .who small{display:none}.acts .who b{max-width:6.5em}}
+@media(max-width:600px){.vault .ft{flex-wrap:nowrap}.vault .lk{font-size:0;gap:0}.vault .lk svg{width:16px;height:16px}}
+@media(max-width:420px){.pbar{gap:6px}.pbar #bBack{padding:6px 10px;min-height:38px}.pbar .stat{padding:4px 7px;font-size:12.5px}.pbar h2{font-size:15px}.pbar .combo{display:none}}
+@media(max-width:400px){.vault .ft{font-size:11px;gap:4px;line-height:1.15}.vault .ft .stars{letter-spacing:0;font-size:12px}}
+@media(max-width:400px){.vault .tmn{display:none}}
+
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="ov gate" id="gate"></div>
+<div class="ov" id="ov"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="cf" id="cf"></div>
+<script>
+{
+/* ================= ข้อความ 2 ภาษา ================= */
+let LANG='th';try{LANG=localStorage.getItem('cpe2423_dig1_lang')||'th'}catch(e){}
+const B=(th,en)=>({th,en}),tr=o=>o==null?'':typeof o==='string'?o:o[LANG];
+const UI={
+ title:B('Digital Escape · ระบบเลขฐาน','Digital Escape · Numbering System'),
+ sub:B('CPE2423 · ไขตู้เซฟ 6 ใบ ฝึกแบบฝึกหัดท้ายบทที่ 1 · ห้ามใช้เครื่องคิดเลข','CPE2423 · Crack 6 vaults · Chapter 1 exercises · No calculator'),
+ route:B('เส้นทางหลัก','Main route'),r1:B('ฐานไหนก็ตาม','Any base'),r2:B('แปลงเป็นฐาน 10','Convert to base 10'),r3:B('คำนวณบนกระดาษทด','Work it on paper'),r4:B('แปลงกลับ','Convert back'),
+ rs:B('ทางลัด','Shortcut'),r5:B('ลบฐาน 16 ตรง ๆ แล้วจับกลุ่มบิตไปฐาน 8','Subtract in hex, then regroup bits to octal'),
+ lv:B('ด่าน','Level'),boss:B('บอส','Boss'),q:B('ข้อ','Qs'),min:B('นาที','min'),locked:B('ล็อก: ผ่านด่านก่อนหน้า','Locked: clear the previous level'),bossLock:B('ล็อก: ผ่านด่าน 1–5','Locked: clear levels 1–5'),lockS:B('ผ่านด่านก่อนหน้าเพื่อเปิด','Clear the previous level'),
+ ex:B('ตัวอย่าง','Example'),book:B('ตรงกับข้อ','Textbook'),play:B('ดูรายละเอียดและเริ่ม','Details & start'),
+ profile:B('ผู้เล่น','Player'),rank:B('ฉายา','Rank'),starsT:B('ดาวสะสม','Stars'),report:B('ดูรายงานทักษะ','Skill report'),radarT:B('ทักษะ 5 ด้าน','5-skill radar'),
+ noData:B('เล่นด่านใดก็ได้ เรดาร์จะเริ่มแสดงผล','Play any level to start your radar'),
+ inside:B('ในด่านนี้มีอะไรบ้าง','What is inside'),rules:B('กติกา','Rules'),start:B('เริ่มภารกิจ','Start mission'),close:B('ปิด','Close'),
+ rule1:B('ตอบผิดได้ไม่จำกัด แต่ได้ดาวน้อยลง','Unlimited tries, fewer stars for mistakes'),rule2:B('คำใบ้มี 3 ขั้นต่อข้อ ผิดครบ 3 ครั้งเปิดดูเฉลยทีละขั้นได้','3 hints per question; full solution unlocks after 3 misses'),
+ rule3:B('ตอบถูกติดกันได้คอมโบ ทำคะแนนเพิ่ม','Correct streaks build a combo bonus'),ruleB:B('จับเวลา คำใบ้ +30 วินาที ตอบผิด +10 วินาที','Timed: hint +30 s, wrong answer +10 s'),
+ map:B('แผนที่','Map'),qof:B('ข้อ {a} จาก {b}','Question {a} of {b}'),go:B('ไขรหัส','Unlock'),next:B('ข้อถัดไป','Next'),seeRes:B('ดูผล','See result'),hint:B('คำใบ้','Hint'),
+ showSol:B('ดูเฉลยทีละขั้น','Show solution'),how:B('วิธีทำ','Solution'),noCalc:B('ห้ามใช้เครื่องคิดเลข ใช้กระดาษทด · พิมพ์ A–F เล็กหรือใหญ่ก็ได้','No calculator · A–F in any case'),
+ fill:B('กรอกคำตอบให้ครบทุกช่อง','Fill in every answer box'),okMsg:[B('ประตูเปิดแล้ว','Vault open'),B('รหัสถูกต้อง','Code accepted'),B('ไขได้แล้ว เก่งมาก','Cracked it, nice work')],
+ revMsg:B('ดูเฉลยแล้ว ข้อถัดไปลองทำเองนะ','Solution shown — try the next one yourself'),combo:B('คอมโบ','Combo'),pts:B('คะแนน','Score'),
+ again:B('เล่นอีกรอบ (โจทย์ใหม่)','Play again (new questions)'),nextLv:B('ด่านถัดไป','Next level'),
+ s3:B('ไร้ที่ติ!','Flawless!'),s2:B('ผ่านแล้ว ใกล้เต็มแล้ว','Cleared — almost perfect'),s1:B('ผ่านแล้ว ฝึกอีกรอบจะคล่องขึ้น','Cleared — one more round will make it stick'),
+ miss:B('ตอบผิด','Misses'),hintsU:B('ใช้คำใบ้','Hints'),time:B('เวลา','Time'),best:B('สถิติ','Best'),newBest:B('สถิติใหม่ของตัวเอง','New personal best'),
+ weak:B('ทักษะที่ควรฝึกเพิ่ม','Practise more'),allOk:B('ทุกข้อถูกตั้งแต่ครั้งแรก','Every question right first time'),
+ repT:B('รายงานทักษะ','Skill report'),first:B('ครั้งแรก','First tries'),now:B('ล่าสุด','Latest'),goal:B('เกณฑ์ 75','Target 75'),
+ rx:B('ใบสั่งทบทวน','What to review'),rxOk:B('ทุกทักษะผ่านเกณฑ์ 75 พร้อมสอบแล้ว ลองด่านบอสทำเวลาให้ดีขึ้น','All skills at 75+. You are exam-ready — beat your boss time.'),
+ code:B('รหัสผล (ส่งให้อาจารย์)','Result code (send to your instructor)'),copy:B('คัดลอก','Copy'),copied:B('คัดลอกรหัสผลแล้ว','Result code copied'),
+ shot:B('แคปหน้าจอนี้ หรือคัดลอกรหัสผลส่งให้อาจารย์','Screenshot this page or copy the code for your instructor'),
+ gTitle:B('ลงทะเบียนเข้าห้องตู้เซฟ','Register to enter'),gSub:B('CPE2423 Digital · บทที่ 1 ระบบเลขฐาน','CPE2423 Digital · Chapter 1 Numbering System'),
+ gName:B('ชื่อ-นามสกุล','Full name'),gNameH:B('แสดงบนใบรายงานผล','Shown on your report'),gSid:B('รหัสนักศึกษา','Student ID'),
+ gHint:B('ตัวเลข 10 หลักเท่านั้น เช่น 6912345678','Exactly 10 digits, e.g. 6912345678'),gGo:B('เข้าสู่ห้องตู้เซฟ','Enter'),
+ eName:B('กรอกชื่อ-นามสกุลอย่างน้อย 2 ตัวอักษร','Enter your full name (2+ characters)'),eSid:B('รหัสนักศึกษาต้องเป็นตัวเลข 10 หลัก','Student ID must be exactly 10 digits'),
+ org:B('สาขาวิศวกรรมคอมพิวเตอร์ คณะวิศวกรรมศาสตร์<br>มหาวิทยาลัยรามคำแหง','Department of Computer Engineering, Faculty of Engineering<br>Ramkhamhaeng University'),
+ local:B('ข้อมูลเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ส่งออกไปที่ใด','Data stays in this browser only and is never sent anywhere'),
+ change:B('เปลี่ยนผู้ใช้','Switch user'),verify:B('ตรวจรหัสผล (ผู้สอน)','Verify result codes (instructor)'),
+ vHelp:B('วางรหัสผลได้หลายรายการ บรรทัดละ 1 รหัส','Paste result codes, one per line'),vGo:B('ตรวจ','Check'),valid:B('ถูกต้อง','Valid'),invalid:B('ไม่ถูกต้อง','Invalid'),
+ sound:B('เสียง','Sound'),theme:B('สลับโหมดสว่าง/มืด','Toggle light/dark'),teacher:B('ผู้สอน','Instructor')};
+const F=(o,m)=>tr(o).replace(/\{(\w)\}/g,(_,k)=>m[k]);
+
+/* ================= จำนวนตรรกยะ BigInt ================= */
+const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b]}return a||1n};
+const R=(n,d=1)=>{n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}};
+const eq=(a,b)=>a&&b&&a.n===b.n&&a.d===b.d;
+const add=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),mul=(a,b)=>R(a.n*b.n,a.d*b.d);
+const toB=(r,b)=>{const Bb=BigInt(b);let s=(r.n/r.d).toString(b).toUpperCase(),f=r.n%r.d;if(f){s+='.';let k=0;while(f&&k<16){f*=Bb;s+=(f/r.d).toString(b).toUpperCase();f%=r.d;k++}}return s};
+const dec=r=>toB(r,10);
+const parseB=(s,b)=>{s=String(s).toUpperCase().replace(/[\s_,]/g,'');if(!s||s==='.')return{err:'empty'};
+ if(!/^[0-9A-Z]*\.?[0-9A-Z]*$/.test(s))return{err:'fmt'};const[ip,fp='']=s.split('.');const Bb=BigInt(b);let n=0n;
+ for(const ch of ip+fp){const v=parseInt(ch,36);if(v>=b)return{err:'digit',ch};n=n*Bb+BigInt(v)}return{r:R(n,Bb**BigInt(fp.length))}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=p=>(p<0?'⁻':'')+String(Math.abs(p)).split('').map(c=>SUP[c]).join('');
+const N=(s,b)=>`<span class="num">${s}<sub>${b}</sub></span>`;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const expand=(s,b)=>{const[ip,fp='']=s.split('.'),t=[],v=[];let p=ip.length-1;
+ for(const ch of ip+fp){const d=parseInt(ch,36);if(d){t.push(b===2?`${b}${sup(p)}`:`${d}×${b}${sup(p)}`);v.push(dec(mul(R(d),p>=0?R(BigInt(b)**BigInt(p)):R(1,BigInt(b)**BigInt(-p)))))}p--}
+ return{t:t.join(' + '),v:v.join(' + ')}};
+const divS=(n,b,lg)=>{const o=[];let x=n;do{const q=Math.floor(x/b),r=x%b;o.push(`${x} ÷ ${b} = ${q} ${lg==='th'?'เศษ':'r'} ${r.toString(b).toUpperCase()}`);x=q}while(x>0);return o};
+const mulS=(f,b)=>{const o=[];let x=f,k=0;while(x.n&&k<8){const p=mul(x,R(b)),d=p.n/p.d;o.push(`${dec(x).replace(/^0/,'')} × ${b} = ${dec(p)} → ${d.toString(b).toUpperCase()}`);x=R(p.n%p.d,p.d);k++}return o};
+const binOf=n=>n.toString(2),pad4=d=>Number(d).toString(2).padStart(4,'0');
+const range=b=>b<=10?`0–${b-1}`:B('0–9 และ A–F','0–9 and A–F');
+const BL=(fn)=>B(fn('th'),fn('en'));
+
+/* ================= ทักษะและด่าน ================= */
+const SK={A:{n:B('ค่าประจำหลัก','Place value'),s:B('ค่าประจำหลัก','Place value'),rx:B('ทบทวนการคูณค่าประจำหลัก bⁿ แล้วบวก เล่นด่าน 1 อีก 1 รอบ','Review multiplying by place values bⁿ; replay Level 1')},
+ B:{n:B('หารซ้ำ','Repeated division'),s:B('หารซ้ำ','Division'),rx:B('หารซ้ำจนผลหารเป็น 0 แล้วอ่านเศษจากล่างขึ้นบน เล่นด่าน 2 อีก 1 รอบ','Divide until the quotient is 0 and read remainders bottom-up; replay Level 2')},
+ C:{n:B('จับกลุ่มบิต','Bit grouping'),s:B('จับกลุ่มบิต','Grouping'),rx:B('จับกลุ่มเริ่มจากขวาสุดเสมอ ฐาน 16 = 4 บิต ฐาน 8 = 3 บิต เล่นด่าน 3 อีก 1 รอบ','Always group from the right: hex = 4 bits, octal = 3; replay Level 3')},
+ X:{n:B('คำนวณข้ามฐาน','Cross-base math'),s:B('ข้ามฐาน','Arithmetic'),rx:B('เลือกทางคิดมือที่ง่ายที่สุด และอย่าลืมแปลงกลับเป็นฐานที่โจทย์ถาม เล่นด่าน 4 อีก 1 รอบ','Pick the easiest hand route and convert back to the asked base; replay Level 4')},
+ D:{n:B('BCD และ 9\'s comp.','BCD & 9\'s comp.'),s:B('BCD/9\'s','BCD/9\'s'),rx:B('BCD แปลงทีละหลัก 4 บิต · 9\'s comp. ต้องเติม 0 ให้หลักเท่ากันและมี end-around carry เล่นด่าน 5 อีก 1 รอบ','BCD is 4 bits per digit; 9\'s comp. needs padding and end-around carry; replay Level 5')}};
+const SKK=Object.keys(SK);
+
+function genA(){const b=pick([2,2,8,16,5]);let n;
+ if(b===2){const ib=rnd(6,9);n=rnd(2**(ib-1),2**ib-1)}else if(b===8)n=rnd(64,4095);else if(b===16)n=rnd(256,65535);else n=rnd(125,3124);
+ const r=R(n),s=toB(r,b),e=expand(s,b);
+ return{sk:'A',q:B(`แปลง ${N(s,b)} เป็นเลขฐาน 10`,`Convert ${N(s,b)} to base 10`),fields:[{label:B('คำตอบ (ฐาน 10)','Answer (base 10)'),base:10,ans:r}],
+ hints:[B(`ใต้แต่ละหลักเขียนค่าประจำหลัก: หลักขวาสุดคือ ${b}⁰ = 1 ถัดไปทางซ้ายคือ ${b}¹, ${b}², ${b}³ …`,`Write each digit's place value: the rightmost digit is ${b}⁰ = 1, then ${b}¹, ${b}², ${b}³ … to the left`),
+ B(`กระจายค่า: ${e.t}`,`Expand: ${e.t}`),B(`ค่าแต่ละพจน์คือ ${e.v} บวกรวมกันบนกระดาษทด`,`The terms are ${e.v} — add them on paper`)],
+ sol:B(`${e.t} = <b>${n}</b>`,`${e.t} = <b>${n}</b>`)}}
+
+function genB(o={}){const b=pick([2,8,16]),two=o.two||(b!==2&&Math.random()<.35);
+ const n=b===2?rnd(20,255):rnd(100,4095),r=R(n),bases=two?[16,8]:[b];
+ const fields=bases.map(bb=>{const s=toB(r,bb),rv=s.split('').reverse().join(''),traps=[];
+  if(rv!==s)traps.push({r:parseB(rv,bb).r,msg:B('อ่านเศษกลับด้าน: เศษจากการหารต้องอ่านจาก "ล่างขึ้นบน"','Remainders reversed: read them from the bottom up')});
+  return{label:B(`คำตอบ (ฐาน ${bb})`,`Answer (base ${bb})`),base:bb,ans:r,traps}});
+ const b0=bases[0];
+ return{sk:'B',q:B(`แปลง ${N(n,10)} เป็น${two?'เลขฐาน 16 และเลขฐาน 8':'เลขฐาน '+b}`,`Convert ${N(n,10)} to ${two?'base 16 and base 8':'base '+b}`),fields,
+ hints:[B(`<b>หาร</b>ด้วยฐานซ้ำ ๆ จนผลหารเป็น 0 จดเศษทุกครั้ง แล้วอ่านเศษจาก <b>ล่างขึ้นบน</b>${b0===16?' (เศษ 10–15 เขียนเป็น A–F)':''}`,`<b>Divide</b> by the base repeatedly until the quotient is 0, note each remainder, then read them <b>bottom-up</b>${b0===16?' (remainders 10–15 are A–F)':''}`),
+ BL(lg=>`${lg==='th'?'เริ่มแบบนี้':'Start like this'} (${lg==='th'?'ฐาน':'base'} ${b0}): ${divS(n,b0,lg)[0]}`),
+ BL(lg=>`${divS(n,b0,lg).join(' → ')} ${lg==='th'?'แล้วอ่านเศษจากล่างขึ้นบน':'— now read the remainders bottom-up'}${two?(lg==='th'?' จากนั้นทำแบบเดียวกันกับฐาน 8':'; then repeat for base 8'):''}`)],
+ sol:BL(lg=>bases.map(bb=>`<b>${lg==='th'?'ฐาน':'Base'} ${bb}:</b> ${divS(n,bb,lg).join(' → ')} → <b>${N(toB(r,bb),bb)}</b>`).join('<br>'))}}
+
+function groupStr(bits,g){const[ip,fp='']=bits.split('.');const pi=ip.padStart(Math.ceil(ip.length/g)*g,'0'),pf=fp.padEnd(Math.ceil(fp.length/g)*g,'0');
+ const gi=pi.match(new RegExp(`.{${g}}`,'g')),gf=pf?pf.match(new RegExp(`.{${g}}`,'g')):[];return{gi,gf,txt:gi.join(' ')+(gf.length?' . '+gf.join(' '):'')}}
+function genC(){const t=pick(['b2h','b2o','h2b','o2b']);
+ if(t[0]==='b'){const base=t==='b2h'?16:8,g=base===16?4:3,ib=rnd(7,12),iv=rnd(2**(ib-1),2**ib-1),bits=binOf(iv),r=R(iv),G=groupStr(bits,g),ans=toB(r,base),traps=[];
+  if(bits.length%g){const ch=bits.match(new RegExp(`.{1,${g}}`,'g')).map(c=>parseInt(c,2).toString(base)).join('');traps.push({r:parseB(ch,base).r,msg:B('ต้องจับกลุ่ม "จากขวาสุดไปทางซ้าย" แล้วเติม 0 ด้านหน้ากลุ่มซ้ายสุด','Group from the right end towards the left, padding the leftmost group with 0s')})}
+  return{sk:'C',q:B(`แปลง ${N(bits,2)} เป็นเลขฐาน ${base}`,`Convert ${N(bits,2)} to base ${base}`),fields:[{label:B(`คำตอบ (ฐาน ${base})`,`Answer (base ${base})`),base,ans:r,traps}],
+  hints:[B(`ฐาน ${base} = 2${sup(g)} จึงจับกลุ่มละ <b>${g} บิต</b> เริ่มจากขวาสุด แล้วเติม 0 ด้านหน้าให้กลุ่มซ้ายสุดครบ`,`Base ${base} = 2${sup(g)}, so group <b>${g} bits</b> from the right, padding the leftmost group with 0s`),
+  B(`จับกลุ่มได้: <span class="num">${G.txt}</span>`,`Grouped: <span class="num">${G.txt}</span>`),
+  B(`กลุ่มแรก ${G.gi[0]} = ${parseInt(G.gi[0],2).toString(base).toUpperCase()} ทำกลุ่มที่เหลือต่อ`,`First group ${G.gi[0]} = ${parseInt(G.gi[0],2).toString(base).toUpperCase()} — carry on`)],
+  sol:B(`<span class="num">${G.txt}</span> → <b>${N(ans,base)}</b>`,`<span class="num">${G.txt}</span> → <b>${N(ans,base)}</b>`)}}
+ const base=t==='h2b'?16:8,g=base===16?4:3,iv=base===16?rnd(256,4095):rnd(64,4095),r=R(iv),s=toB(r,base),groups=s.split('').map(c=>parseInt(c,base).toString(2).padStart(g,'0'));
+ return{sk:'C',q:B(`แปลง ${N(s,base)} เป็นเลขฐาน 2`,`Convert ${N(s,base)} to base 2`),fields:[{label:B('คำตอบ (ฐาน 2)','Answer (base 2)'),base:2,ans:r}],
+ hints:[B(`แต่ละหลักของฐาน ${base} แทนด้วยเลขฐาน 2 จำนวน <b>${g} บิต</b> พอดี (เติม 0 ด้านหน้าให้ครบ)`,`Each base-${base} digit becomes exactly <b>${g} bits</b> (pad with leading 0s)`),
+ B(`หลักแรก ${s[0]} = ${groups[0]}`,`First digit ${s[0]} = ${groups[0]}`),
+ B(`ทั้งหมด: <span class="num">${groups.slice(0,-1).join(' ')} ____</span> เติมกลุ่มสุดท้ายเอง`,`All: <span class="num">${groups.slice(0,-1).join(' ')} ____</span> — fill in the last group`)],
+ sol:B(`<span class="num">${groups.join(' ')}</span> = <b>${N(toB(r,2),2)}</b>`,`<span class="num">${groups.join(' ')}</span> = <b>${N(toB(r,2),2)}</b>`)}}
+
+function arith(a,ab,op,b,bb,tb,ra,rb,res,H,S){const sym={'+':'+','-':'−','*':'×','/':'÷'}[op];
+ return{sk:'X',q:B(`${N(a,ab)} ${sym} ${N(b,bb)} = ?<br><small class="tag">ตอบเป็นเลขฐาน ${tb}</small>`,`${N(a,ab)} ${sym} ${N(b,bb)} = ?<br><small class="tag">Answer in base ${tb}</small>`),
+ fields:[{label:B(`คำตอบ (ฐาน ${tb})`,`Answer (base ${tb})`),base:tb,ans:res}],
+ hints:H||[B('ตัวเลขไม่ใหญ่: แปลงทั้งสองตัวเป็นฐาน 10 → คำนวณบนกระดาษทด → แปลงกลับเป็นฐานที่โจทย์ถาม','Small numbers: convert both to base 10 → work on paper → convert back'),
+ B(`${N(a,ab)} = ${dec(ra)} และ ${N(b,bb)} = ${dec(rb)}`,`${N(a,ab)} = ${dec(ra)} and ${N(b,bb)} = ${dec(rb)}`),
+ B(`ผลในฐาน 10 = ${dec(res)} ต่อไปหารด้วย ${tb} ซ้ำ ๆ`,`Base-10 result = ${dec(res)}; now divide by ${tb} repeatedly`)],
+ sol:S||BL(lg=>`${dec(ra)} ${sym} ${dec(rb)} = ${dec(res)} → ${divS(Number(dec(res)),tb,lg).join(' → ')} → <b>${N(toB(res,tb),tb)}</b>`)}}
+function genX(){const t=pick(['add5','hpo','hmh','oxo','bdb']);
+ if(t==='add5'){const x=rnd(125,624),y=rnd(125,624),xs=x.toString(5),ys=y.toString(5),d1=+xs.at(-1)+ +ys.at(-1);
+  return arith(xs,5,'+',ys,5,5,R(x),R(y),R(x+y),[B('บวกตรงในฐาน 5 ได้เลย: บวกทีละหลักจากขวาเหมือนฐาน 10 แต่ "ครบ 5 ทด 1" (4 + 3 = 7 = 5 + 2 เขียน 2 ทด 1)','Add directly in base 5, right to left like base 10, but carry at 5 (4 + 3 = 7 = 5 + 2 → write 2, carry 1)'),
+  BL(lg=>`${lg==='th'?'หลักขวาสุด':'Rightmost digit'}: ${xs.at(-1)} + ${ys.at(-1)} = ${d1}${d1>=5?(lg==='th'?` = 5 + ${d1-5} เขียน ${d1-5} ทด 1`:` = 5 + ${d1-5} → write ${d1-5}, carry 1`):(lg==='th'?` เขียน ${d1} ไม่มีทด`:` → write ${d1}, no carry`)}`),
+  B(`ตรวจได้: ${N(xs,5)} = ${x}, ${N(ys,5)} = ${y} ผลรวมต้องเท่ากับ ${x+y} ในฐาน 10`,`Check: ${N(xs,5)} = ${x}, ${N(ys,5)} = ${y}; the sum must equal ${x+y} in base 10`)],
+  B(`บวกทีละหลักแบบครบ 5 ทด 1 ได้ <b>${N((x+y).toString(5),5)}</b> (ตรวจ: ${x} + ${y} = ${x+y})`,`Column addition carrying at 5 gives <b>${N((x+y).toString(5),5)}</b> (check: ${x} + ${y} = ${x+y})`))}
+ if(t==='hpo'){const x=rnd(4096,65535),y=rnd(4096,32767),hs=x.toString(16).toUpperCase(),os=y.toString(8);return arith(hs,16,'+',os,8,10,R(x),R(y),R(x+y),
+  [B('โจทย์ถามคำตอบฐาน 10 จึงแปลงทั้งสองตัวเป็นฐาน 10 ด้วยค่าประจำหลัก (16ⁿ และ 8ⁿ) แล้วบวก','The answer is in base 10, so convert both with place values (16ⁿ and 8ⁿ) and add'),
+  B(`${N(hs,16)} = ${expand(hs,16).t} = ${x}`,`${N(hs,16)} = ${expand(hs,16).t} = ${x}`),B(`${N(os,8)} = ${y} เหลือตั้งหลักบวก ${x} + ${y}`,`${N(os,8)} = ${y}; now add ${x} + ${y}`)],
+  B(`${x} + ${y} = <b>${x+y}</b>`,`${x} + ${y} = <b>${x+y}</b>`))}
+ if(t==='hmh'){const x=rnd(32768,65535),y=rnd(4096,x-4096),d=x-y,hx=d.toString(16).toUpperCase(),G=groupStr(d.toString(2),3),hb=hx.split('').map(c=>pad4(parseInt(c,16))).join(' ');
+  return arith(x.toString(16).toUpperCase(),16,'-',y.toString(16).toUpperCase(),16,8,R(x),R(y),R(d),
+  [B('ไม่ต้องผ่านฐาน 10 (ตัวเลขใหญ่): ลบในฐาน 16 โดยตรง ยืม 1 ได้ 16 แล้วแปลงผลเป็นฐาน 2 จับกลุ่ม 3 บิตเป็นฐาน 8','Skip base 10 (big numbers): subtract in hex (a borrow is worth 16), write the result in binary, regroup 3 bits for octal'),
+  B(`ผลลบในฐาน 16 = ${N(hx,16)} ต่อไปเขียนแต่ละหลักเป็น 4 บิต`,`Hex difference = ${N(hx,16)}; write each digit as 4 bits`),
+  B(`ฐาน 2 จับกลุ่มละ 3 บิตจากขวา: <span class="num">${G.txt}</span>`,`Binary in 3-bit groups from the right: <span class="num">${G.txt}</span>`)],
+  B(`ลบฐาน 16: ${N(hx,16)} → <span class="num">${hb}</span> → <span class="num">${G.txt}</span> → <b>${N(d.toString(8),8)}</b>`,`Hex subtraction: ${N(hx,16)} → <span class="num">${hb}</span> → <span class="num">${G.txt}</span> → <b>${N(d.toString(8),8)}</b>`))}
+ if(t==='oxo'){const x=rnd(8,63),y=rnd(8,63);return arith(x.toString(8),8,'*',y.toString(8),8,8,R(x),R(y),R(x*y))}
+ const d=rnd(3,7),q=rnd(3,15);return arith(binOf(d*q),2,'/',binOf(d),2,2,R(d*q),R(d),R(q))}
+
+function genD(o={}){const t=o.t||pick(['bcd','bcd2','nine','nine']);
+ if(t==='bcd'){const a=rnd(100,999),b=rnd(100,999),s=a+b,ds=String(s).split(''),bits=ds.map(pad4).join('');
+  return{sk:'D',q:B(`${N(a,10)} + ${N(b,10)} ให้ตอบเป็น 8421 BCD Code`,`${N(a,10)} + ${N(b,10)} — answer in 8421 BCD`),fields:[{label:B('คำตอบ (BCD เว้นวรรคได้)','Answer (BCD, spaces allowed)'),base:'bcd',ans:bits,bin:binOf(s)}],
+  hints:[B('บวกในฐาน 10 ก่อน แล้วแปลง <b>ทีละหลัก</b> หลักละ 4 บิต (น้ำหนัก 8-4-2-1)','Add in base 10 first, then convert <b>digit by digit</b>, 4 bits each (weights 8-4-2-1)'),B(`${a} + ${b} = ${s}`,`${a} + ${b} = ${s}`),
+  B(`หลักแรก ${ds[0]} = ${pad4(ds[0])} ทำหลักที่เหลือต่อ`,`First digit ${ds[0]} = ${pad4(ds[0])} — carry on`)],
+  sol:B(`${a} + ${b} = ${s} → <b class="num">${ds.map(pad4).join(' ')}</b>`,`${a} + ${b} = ${s} → <b class="num">${ds.map(pad4).join(' ')}</b>`)}}
+ if(t==='bcd2'){const n=rnd(100,9999),ds=String(n).split(''),g=ds.map(pad4).join(' ');
+  return{sk:'D',q:B(`รหัส 8421 BCD <span class="num">${g}</span> มีค่าเท่าใดในฐาน 10`,`What is the 8421 BCD code <span class="num">${g}</span> in base 10?`),
+  fields:[{label:B('คำตอบ (ฐาน 10)','Answer (base 10)'),base:10,ans:R(n),traps:[{r:R(parseInt(g.replace(/ /g,''),2)),msg:B('นั่นคือการอ่านเป็นเลขฐาน 2 ทั้งก้อน BCD ต้องอ่านทีละกลุ่ม 4 บิต','That reads the whole thing as binary; BCD is read 4 bits at a time')}]}],
+  hints:[B('แบ่งเป็นกลุ่มละ 4 บิต แต่ละกลุ่มคือเลขฐาน 10 หนึ่งหลัก (0–9)','Split into 4-bit groups; each group is one decimal digit (0–9)'),B(`กลุ่มแรก ${pad4(ds[0])} = ${ds[0]}`,`First group ${pad4(ds[0])} = ${ds[0]}`),
+  B(`กลุ่มที่สอง ${pad4(ds[1])} = ${ds[1]} ทำต่อจนครบ`,`Second group ${pad4(ds[1])} = ${ds[1]} — carry on`)],sol:B(`<span class="num">${g}</span> → <b>${n}</b>`,`<span class="num">${g}</span> → <b>${n}</b>`)}}
+ const w=pick([3,4,4]),A=rnd(10**(w-1)+10,10**w-1),bw=Math.random()<.7?w-1:w,Bv=rnd(10**(bw-1),Math.min(10**bw-1,A-1)),M=10**w;
+ const comp=M-1-Bv,compS=String(comp).padStart(w,'0'),al=String(Bv).padStart(w,'0'),sum=A+comp,low=String(sum-M).padStart(w,'0'),res=A-Bv,un=String(Bv).split('').map(d=>9-d).join('');
+ const t1=[];if(String(Bv).length<w&&+un!==comp)t1.push({r:R(+un),msg:B(`ต้องเติม 0 ให้ตัวลบมีจำนวนหลักเท่าตัวตั้งก่อน (${al}) แล้วจึงเอา 9 ลบทุกหลัก`,`Pad the subtrahend to the same number of digits first (${al}), then subtract every digit from 9`)});
+ return{sk:'D',q:B(`ใช้ 9's complement ลบ ${N(A,10)} − ${N(Bv,10)}`,`Use 9's complement: ${N(A,10)} − ${N(Bv,10)}`),fields:[
+ {label:B(`9's complement ของ ${al}`,`9's complement of ${al}`),base:10,ans:R(comp),traps:t1},
+ {label:B('ผลลัพธ์ของการลบ','Result of the subtraction'),base:10,ans:R(res),traps:[{r:R(res-1),msg:B('เกือบแล้ว! ลืม end-around carry: ตัวทด 1 ที่ล้นออกมาต้องวนไปบวกที่หลักขวาสุด','So close! Missing the end-around carry: add the overflow 1 back to the rightmost digit')},{r:R(sum),msg:B('ต้องตัดเลข 1 ที่ล้นหน้าสุดออก แล้วนำไปบวกที่หลักขวาสุด','Drop the leading overflow 1 and add it to the rightmost digit')}]}],
+ hints:[B(`เติม 0 ให้ตัวลบมีหลักเท่าตัวตั้ง: ${al} แล้วเอา 9 ลบทุกหลัก`,`Pad the subtrahend: ${al}, then subtract each digit from 9`),B(`9's complement = ${compS} → นำไปบวกกับ ${A}`,`9's complement = ${compS} → add it to ${A}`),
+ B(`${A} + ${compS} = ${sum} มี 1 ล้นออกมาหน้าสุด → ตัดออกได้ ${low} แล้วนำ 1 ไปบวก`,`${A} + ${compS} = ${sum}; drop the leading 1 to get ${low}, then add 1`)],
+ sol:BL(lg=>`9's comp. ${lg==='th'?'ของ':'of'} ${al} = <b>${compS}</b> | ${A} + ${compS} = ${sum} → ${low} + 1 = <b>${res}</b> (${lg==='th'?'ตรวจ':'check'}: ${res} + ${Bv} = ${A})`)}}
+
+const LV=[
+ {k:'A',name:B('ห้องค่าประจำหลัก','Place-Value Room'),d:B('ฐาน 2, 5, 8, 16 → ฐาน 10','Bases 2, 5, 8, 16 → base 10'),c:'--c1',g:genA,n:5,t:5,book:'1.5, 1.9',ex:`${N('101101',2)} → ?<sub>10</sub>`,
+  inn:[B('เลขฐาน 2 ยาว 6–9 บิต เช่น 101101₂','Binary of 6–9 bits, e.g. 101101₂'),B('เลขฐาน 8 และฐาน 16 สูงสุด 4 หลัก','Octal and hex up to 4 digits'),B('เลขฐาน 5 แบบข้อ 1.4','Base 5 like Q1.4'),B('ฝึกเขียนค่าประจำหลัก bⁿ ให้คล่อง เป็นพื้นฐานของทุกด่าน','Fluency with place values bⁿ — the base of every level')]},
+ {k:'B',name:B('ห้องหารซ้ำ','Repeated-Division Room'),d:B('ฐาน 10 → ฐาน 2, 8, 16','Base 10 → bases 2, 8, 16'),c:'--c2',g:genB,n:5,t:7,book:'1.1',ex:`${N('379',10)} → ?<sub>16</sub>, ?<sub>8</sub>`,
+  inn:[B('หารด้วยฐานซ้ำ ๆ จนผลหารเป็น 0 แล้วอ่านเศษจากล่างขึ้นบน','Divide repeatedly until the quotient is 0, read remainders bottom-up'),B('ฐาน 16 เศษ 10–15 เขียนเป็น A–F','In base 16, remainders 10–15 are written A–F'),B('บางข้อถามสองฐานพร้อมกันแบบข้อ 1.1','Some ask for two bases at once, like Q1.1')]},
+ {k:'C',name:B('ห้องจับกลุ่มบิต','Bit-Grouping Room'),d:B('ฐาน 2 ↔ ฐาน 8, 16','Base 2 ↔ bases 8, 16'),c:'--c3',g:genC,n:5,t:4,book:'1.2, 1.7',ex:`${N('10010101111',2)} → ?<sub>16</sub>`,
+  inn:[B('ฐาน 2 → ฐาน 16 (กลุ่มละ 4 บิต) และฐาน 8 (กลุ่มละ 3 บิต)','Binary → hex (4-bit groups) and octal (3-bit groups)'),B('ฐาน 16 และฐาน 8 → ฐาน 2','Hex and octal → binary'),B('ฝึกจับกลุ่มจากขวาสุด และเติม 0 ด้านหน้ากลุ่มซ้ายสุด','Group from the right and pad the leftmost group with 0s')]},
+ {k:'X',name:B('ห้องคำนวณข้ามฐาน','Cross-Base Room'),d:B('บวก ลบ คูณ หาร ต่างฐาน','Add, subtract, multiply, divide across bases'),c:'--c4',g:genX,n:5,t:10,book:'1.4, 1.5, 1.7, 1.8, 1.9',ex:`${N('FA05',16)} − ${N('729B',16)} → ?<sub>8</sub>`,
+  inn:[B('บวกฐาน 5 แบบครบ 5 ทด 1','Base-5 addition, carrying at 5'),B('ฐาน 16 + ฐาน 8 ตอบฐาน 10','Hex + octal, answer in base 10'),B('ลบฐาน 16 ตอบฐาน 8 (ทางลัดจับกลุ่มบิต)','Hex subtraction, answer in octal (bit-grouping shortcut)'),B('คูณฐาน 8 และหารฐาน 2','Octal multiplication and binary division')]},
+ {k:'D',name:B('ห้องรหัสพิเศษ','Special-Codes Room'),d:B('8421 BCD และ 9\'s complement','8421 BCD and 9\'s complement'),c:'--c5',g:genD,n:5,t:8,book:'1.3, 1.6',ex:`${N('385',10)} − ${N('72',10)} (9's)`,
+  inn:[B('บวกเลขฐาน 10 แล้วตอบเป็น BCD','Add decimals, answer in BCD'),B('อ่านรหัส BCD กลับเป็นฐาน 10','Read BCD back to decimal'),B('ลบจำนวนเต็มด้วย 9\'s complement: กรอก complement และผลลัพธ์','Subtract whole numbers with 9\'s complement: enter the complement and the result')]},
+ {k:'Z',name:B('ตู้เซฟใหญ่','The Grand Vault'),d:B('ข้อสอบจริงในรูปเกม จับเวลา','The real exam as a game, timed'),c:'--c6',boss:true,n:6,t:20,book:'1.1–1.9',ex:B('6 ข้อ รูปแบบเดียวกับแบบฝึกหัดท้ายบท','6 questions in the exam format'),
+  inn:[B('1 ข้อ: ฐาน 10 → ฐาน 16 และ 8','1 Q: base 10 → hex and octal'),B('1 ข้อ: จับกลุ่มบิต','1 Q: bit grouping'),B('1 ข้อ: BCD และ 1 ข้อ: 9\'s complement','1 Q: BCD and 1 Q: 9\'s complement'),B('2 ข้อ: คำนวณข้ามฐาน','2 Qs: cross-base arithmetic'),B('ทำลายสถิติเวลาของตัวเอง','Beat your own time')]}];
+const bossSet=()=>[genB({two:true}),genC(),genD({t:'bcd'}),genX(),genD({t:'nine'}),genX()];
+
+/* ================= ที่เก็บข้อมูล (เครื่องนี้เท่านั้น) ================= */
+const ID_KEY='cpe2423_dig1_student',RES_KEY='cpe2423_dig1_results',SECRET='k9Vq2mXa',MASK='xxxxxxxxxx';
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let WHO=ls.get(ID_KEY,null),SOUND=ls.get('cpe2423_dig1_sound',false),P=null;
+const loadP=()=>{const all=ls.get(RES_KEY,{});P=all[WHO.sid]||{lv:{},sk:{},first:{}};P.lv=P.lv||{};P.sk=P.sk||{};P.first=P.first||{}};
+const saveP=()=>{const all=ls.get(RES_KEY,{});all[WHO.sid]=P;ls.set(RES_KEY,all)};
+const skScore=k=>{const a=P.sk[k]||[];return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*100):null};
+const firstScore=k=>{const a=P.first[k];return a&&a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*100):null};
+const record=(k,v)=>{const a=P.sk[k]||[];a.push(v);while(a.length>12)a.shift();P.sk[k]=a;const f=P.first[k]||[];if(f.length<5){f.push(v);P.first[k]=f}saveP()};
+const totalStars=()=>LV.reduce((s,_,i)=>s+(P.lv[i]?.stars||0),0);
+const RANK=[[0,B('นักไขมือใหม่','Rookie Cracker')],[5,B('นักไขตู้เซฟ','Safe Cracker')],[10,B('ผู้เชี่ยวชาญรหัส','Code Expert')],[15,B('ปรมาจารย์ตู้เซฟ','Vault Master')]];
+const rankOf=s=>RANK.filter(r=>s>=r[0]).pop()[1];
+const ck=str=>{let h=7;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))%9973;return('0'+(h%97)).slice(-2)};
+const p2=n=>('0'+Math.min(99,Math.max(0,n))).slice(-2);
+const makeCode=()=>{const sid=WHO.sid===MASK?'XXXX':WHO.sid.slice(-4);const body='DE1-'+sid+'-'+SKK.map(k=>k+p2(skScore(k)??0)).join('')+'-S'+p2(totalStars());return body+'-K'+ck(body+SECRET)};
+
+/* ================= เสียงและเอฟเฟกต์ ================= */
+let AC=null;const beep=(f,d=.12,tp='triangle')=>{if(!SOUND)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=tp;o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+const sOk=()=>{beep(660);setTimeout(()=>beep(990,.16),90)},sBad=()=>beep(180,.2,'sawtooth'),sWin=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*110));
+const confetti=()=>{const c=document.getElementById('cf'),cols=['--c1','--c2','--c3','--c4','--c5','--c6'];c.innerHTML=Array.from({length:36},()=>`<i style="left:${Math.random()*100}%;background:var(${pick(cols)});animation-delay:${Math.random()*.5}s;animation-duration:${1.2+Math.random()}s"></i>`).join('');setTimeout(()=>c.innerHTML='',2600)};
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* ================= ตรวจคำตอบ ================= */
+function check(f,v){
+ if(f.base==='bcd'){const s=v.replace(/\s/g,'');if(!s)return{e:1};if(!/^[01]+$/.test(s))return{msg:B('BCD ใช้ได้แค่เลข 0 กับ 1','BCD uses only 0 and 1')};
+  if(s===f.ans)return{ok:1};if(s.replace(/^0+/,'')===f.ans.replace(/^0+/,''))return{ok:1,note:B('ถูกต้อง (ควรเขียนหลักแรกให้ครบ 4 บิตด้วย)','Correct (write the first digit as a full 4 bits too)')};
+  if(s.replace(/^0+/,'')===f.bin)return{msg:B('นั่นคือเลขฐาน 2 ธรรมดาของผลบวก BCD ต้องแปลงทีละหลัก หลักละ 4 บิต','That is plain binary of the sum; BCD converts each digit to 4 bits')};
+  if(s.length%4)return{msg:B('BCD ใช้ 4 บิตต่อ 1 หลัก ตรวจจำนวนบิตอีกครั้ง','BCD uses 4 bits per digit — count your bits')};return{msg:B('ยังไม่ใช่ ตรวจผลบวกในฐาน 10 อีกครั้ง หรือกดคำใบ้','Not yet — recheck the decimal sum or use a hint')}}
+ const p=parseB(v,f.base);if(p.err==='empty')return{e:1};
+ if(p.err==='digit')return{msg:B(`ฐาน ${f.base} ใช้ได้แค่ ${tr(range(f.base))} (มี "${p.ch}" ปนอยู่)`,`Base ${f.base} only uses ${tr(range(f.base))} (found "${p.ch}")`)};if(p.err)return{msg:B('รูปแบบตัวเลขไม่ถูกต้อง','Invalid number format')};
+ if(eq(p.r,f.ans))return{ok:1};
+ for(const t of f.traps||[])if(eq(t.r,p.r))return{msg:t.msg};
+ if(f.base!==10){const q=parseB(v,10);if(q.r&&eq(q.r,f.ans))return{msg:B(`ค่าถูกแล้ว แต่ยังเป็นฐาน 10 อย่าลืมแปลงกลับเป็นฐาน ${f.base}`,`Right value, but still in base 10 — convert it to base ${f.base}`)}}
+ return{msg:B('ยังไม่ใช่ ลองตรวจทีละขั้น หรือกดคำใบ้','Not yet — check step by step or use a hint')}}
+
+/* ================= ย่อเนื้อหาให้พอดีกล่อง (ไม่ต้องเลื่อน) ================= */
+let FIT=()=>{};
+function fitK(el,over){if(!el)return;let k=1,g=0;el.style.setProperty('--k',1);while(over()&&k>.6&&g++<22){k-=.04;el.style.setProperty('--k',k.toFixed(2))}}
+let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>FIT(),120)});
+/* ================= ส่วนประกอบหน้าจอ ================= */
+const $=s=>document.querySelector(s),app=$('#app');let S=null,tick=null;
+const ICON={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',
+ snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ vault:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="5"/><path d="M12 7v2M12 15v2M7 12h2M15 12h2"/><path d="M3 9h-1M3 15h-1"/></svg>'};
+const door=(c,cls='',sz='')=>`<div class="door ${cls}" style="--c:var(${c})${sz?';width:'+sz:''}"><svg viewBox="0 0 150 150" aria-hidden="true">
+<rect x="6" y="6" width="138" height="138" rx="20" fill="color-mix(in srgb,var(--c) 16%,var(--panel2))" stroke="var(--c)" stroke-width="3"/>
+<g class="gold">${[0,1,2].map(i=>`<rect x="${42+i*24}" y="${92-i*6}" width="20" height="${20+i*6}" rx="3" fill="var(--gold)" opacity=".85"/>`).join('')}<circle cx="75" cy="55" r="12" fill="var(--gold)"/></g>
+<g class="lid"><circle cx="75" cy="75" r="56" fill="var(--panel2)" stroke="var(--c)" stroke-width="4"/><circle cx="75" cy="75" r="45" fill="none" stroke="var(--line2)" stroke-width="2" stroke-dasharray="4 6"/>
+<g class="wheel">${[0,60,120].map(a=>`<rect x="71" y="37" width="8" height="76" rx="4" fill="var(--c)" transform="rotate(${a} 75 75)"/>`).join('')}<circle cx="75" cy="75" r="13" fill="var(--c)"/><circle cx="75" cy="75" r="5" fill="var(--panel2)"/></g>
+<rect x="14" y="60" width="10" height="30" rx="3" fill="var(--c)"/></g></svg></div>`;
+const unlocked=i=>i===0||(i===5?[0,1,2,3,4].every(j=>P.lv[j]?.stars>0):P.lv[i-1]?.stars>0);
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const foot=()=>`<footer class="foot">${tr(UI.org).replace('<br>',' ')}<br>ผศ.ดร.กุลวลัญช์ วรุณสิน · CPE2423 Digital Escape บทที่ 1 v2.5 · UI v7.0 · <a href="../ch2/index.html">บทที่ 2</a> · <a href="../ch3/index.html">บทที่ 3</a> · <button id="fVer" type="button">${tr(UI.verify)}</button></footer>`;
+const HUBT=B('กลับแผนที่ภารกิจ','Back to mission map'),HUBS=B('ภารกิจ','Missions');
+const header=()=>`<header class="top"><div class="brand"><a class="logo hubb" href="../index.html" title="${tr(HUBT)}" aria-label="${tr(HUBT)}">${ICON.vault}</a><div><h1 class="d">${tr(UI.title).replace(' · ',' · <em>')}</em></h1><p><span class="sx">SECTOR 01</span>${tr(UI.sub)}</p></div></div>
+ <div class="acts"><a class="ib hubb" href="../index.html" title="${tr(HUBT)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="hubt">${tr(HUBS)}</span></a><button class="ib" id="bLang" type="button" aria-label="Language">${LANG==='th'?'TH · <span style="opacity:.5">EN</span>':'<span style="opacity:.5">TH</span> · EN'}</button>
+ <button class="ib ${SOUND?'on':''}" id="bSnd" type="button" aria-label="${tr(UI.sound)}" title="${tr(UI.sound)}">${SOUND?ICON.snd:ICON.mute}</button>
+ <button class="ib" id="bTheme" type="button" aria-label="${tr(UI.theme)}" title="${tr(UI.theme)}">${ICON.sun}</button>
+ ${WHO?`<button class="who" id="bWho" type="button" title="${tr(UI.change)}"><span class="ava">${esc(WHO.name.trim()[0]||'?')}</span><span><b>${esc(WHO.name)}</b><small>${WHO.sid===MASK?tr(UI.teacher):WHO.sid}</small></span></button>`:''}</div></header>`;
+function bindHeader(redraw){
+ $('#bLang').onclick=()=>{LANG=LANG==='th'?'en':'th';ls.set('cpe2423_dig1_lang',LANG);document.documentElement.lang=LANG;redraw()};
+ $('#bSnd').onclick=()=>{SOUND=!SOUND;ls.set('cpe2423_dig1_sound',SOUND);if(SOUND)sOk();redraw()};
+ $('#bTheme').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('cpe2423_dig1_theme',t)}catch(e){}};
+ const w=$('#bWho');if(w)w.onclick=()=>gate();
+ const v=$('#fVer');if(v)v.onclick=verify}
+
+/* ================= เรดาร์ ================= */
+function radar(cur,base,size='full'){const n=SKK.length,cx=200,cy=185,Rr=size==='mini'?120:130,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*Rr*v,cy+Math.sin(a)*Rr*v]};
+ const poly=(o,st)=>`<polygon points="${SKK.map((k,i)=>pt(i,Math.max(.04,(o[k]??0)/100)).join(',')).join(' ')}" ${st}/>`;
+ let s=`<svg viewBox="-60 0 520 ${size==='mini'?360:380}" role="img" aria-label="${tr(UI.radarT)}">`;
+ [.25,.5,.75,1].forEach(f=>{s+=`<polygon points="${SKK.map((k,i)=>pt(i,f).join(',')).join(' ')}" fill="none" stroke="var(--line2)" stroke-width="${f===1?1.5:1}" ${f===.75?'stroke-dasharray="5 4" style="stroke:var(--gold);opacity:.8"':''}/>`});
+ SKK.forEach((k,i)=>{const p=pt(i,1);s+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="var(--line2)"/>`});
+ if(base&&SKK.some(k=>base[k]!=null))s+=poly(base,'fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"');
+ s+=poly(cur,'fill="color-mix(in srgb,var(--na) 26%,transparent)" stroke="var(--na)" stroke-width="2.6"');
+ SKK.forEach((k,i)=>{const v=cur[k],p=pt(i,Math.max(.04,(v??0)/100)),c=v==null?'var(--faint)':v>=75?'var(--ok)':v>=50?'var(--gold)':'var(--bad)';
+  s+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}" stroke="var(--panel2)" stroke-width="2"/>`;
+  const q=pt(i,1.22),an=Math.abs(q[0]-cx)<10?'middle':(q[0]>cx?'start':'end');
+  s+=`<text x="${q[0]}" y="${q[1]+5}" text-anchor="${an}" font-size="17" font-weight="600" fill="var(--ink)" font-family="Kanit,sans-serif">${tr(SK[k].s)} <tspan fill="${c}" font-family="JetBrains Mono,monospace">${v==null?'–':v}</tspan></text>`});
+ s+=`<text x="${cx+5}" y="${cy-Rr*.75-5}" font-size="12" fill="var(--gold)" font-family="Kanit,sans-serif">${tr(UI.goal)}</text>`;
+ return s+'</svg>'}
+const curScores=()=>Object.fromEntries(SKK.map(k=>[k,skScore(k)])),firstScores=()=>Object.fromEntries(SKK.map(k=>[k,firstScore(k)]));
+
+/* ================= ลงทะเบียน ================= */
+function gate(){const g=$('#gate');g.classList.add('on');
+ g.innerHTML=`<form class="dlg panel" id="gF" autocomplete="off" novalidate>
+ <div class="row" style="position:absolute;top:12px;right:12px"><button class="ib" type="button" id="gL">${LANG==='th'?'EN':'TH'}</button><button class="ib" type="button" id="gT" aria-label="${tr(UI.theme)}">${ICON.sun}</button></div>
+ <div style="display:flex;gap:12px;align-items:center;padding-right:96px"><div class="logo">${ICON.vault}</div><div><h2 class="d" style="font-size:21px">${tr(UI.gTitle)}</h2><p class="hint0">${tr(UI.gSub)}</p></div></div>
+ <div class="f"><label for="gN">${tr(UI.gName)} <small>${tr(UI.gNameH)}</small></label><input id="gN" maxlength="60" value="${esc(WHO?.name||'')}" placeholder="${LANG==='th'?'เช่น สมชาย ใจดี':'e.g. Somchai Jaidee'}"></div>
+ <div class="f"><label for="gS">${tr(UI.gSid)} <small id="gC">0/10</small></label><input id="gS" maxlength="10" inputmode="numeric" pattern="[0-9]*" spellcheck="false" value="${WHO&&WHO.sid!==MASK?WHO.sid:''}" placeholder="69xxxxxxxx"><span class="hint0">${tr(UI.gHint)}</span></div>
+ <div class="err" id="gE" role="alert"></div>
+ <button class="btn pri" style="width:100%;margin-top:6px" type="submit">${tr(UI.gGo)}</button>
+ <div class="gorg">${tr(UI.org)}</div><div class="gfoot">${tr(UI.local)}</div></form>`;
+ const sI=$('#gS'),cnt=()=>$('#gC').textContent=sI.value.length+'/10';sI.oninput=()=>{const v=sI.value.replace(/\D/g,'').slice(0,10);if(v!==sI.value)sI.value=v;cnt()};cnt();
+ $('#gL').onclick=()=>{LANG=LANG==='th'?'en':'th';ls.set('cpe2423_dig1_lang',LANG);gate()};
+ $('#gT').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('cpe2423_dig1_theme',t)}catch(e){}};
+ $('#gF').onsubmit=e=>{e.preventDefault();const name=$('#gN').value.trim(),raw=sI.value.trim(),sid=raw.replace(/\s/g,'');
+  if(name.length<2)return $('#gE').textContent=tr(UI.eName);
+  if(!/^\d{10}$/.test(sid))return $('#gE').textContent=tr(UI.eSid);const id=sid;
+  WHO={name,sid:id};ls.set(ID_KEY,WHO);loadP();g.classList.remove('on');home()};
+ setTimeout(()=>$('#gN').focus(),50)}
+
+/* ================= หน้าแผนที่ ================= */
+function home(){clearInterval(tick);S=null;closeOv();
+ const st=totalStars(),cur=curScores(),has=SKK.some(k=>cur[k]!=null);
+ app.innerHTML=header()+`<div class="route panel"><b>${tr(UI.route)}</b><span class="chip">${tr(UI.r1)}</span><span class="ar">→</span><span class="chip">${tr(UI.r2)}</span><span class="ar">→</span><span class="chip">${tr(UI.r3)}</span><span class="ar">→</span><span class="chip">${tr(UI.r4)}</span>
+ <span class="ar">·</span><b>${tr(UI.rs)}</b><span class="chip" style="--c:var(--c4)">${tr(UI.r5)}</span></div>
+ <div class="home"><main class="grid">${LV.map((l,i)=>{const u=unlocked(i),s=P.lv[i]?.stars||0,bt=P.lv[i]?.best;
+ return`<button class="vault ${u?'':'locked'}" style="--c:var(${l.c})" data-i="${i}" type="button">
+ <div class="hd">${door(l.c,'','64px')}<div><div class="no">${l.boss?tr(UI.boss):tr(UI.lv)+' '+(i+1)} · ${tr(UI.book)} ${l.book}</div><h3 class="d">${tr(l.name)}</h3><div class="ds">${tr(l.d)}</div></div></div>
+ <div class="smp">${tr(UI.ex)}: ${tr(l.ex)}</div>
+ <div class="ft"><span>${u?`${l.n} ${tr(UI.q)}<span class="tmn"> · ~${l.t} ${tr(UI.min)}</span>${bt?` · ${tr(UI.best)} ${fmt(bt)}`:''}`:`<span class="lk">${ICON.lock}${tr(UI.lockS)}</span>`}</span><span class="stars">${stars(s)}</span></div></button>`}).join('')}</main>
+ <aside class="side"><div class="panel pf"><h3 class="d">${tr(UI.profile)}</h3>
+ <div class="pfr"><div class="kv"><span>${tr(UI.rank)}</span><b>${tr(rankOf(st))}</b></div><div class="kv"><span>${tr(UI.starsT)}</span><b class="num">${st} / 18</b></div><div class="bar"><i style="width:${st/18*100}%"></i></div>
+ <button class="btn" id="bRep" type="button" ${has?'':'disabled'}>${tr(UI.report)}</button></div></div>
+ <div class="panel rp"><h3 class="d">${tr(UI.radarT)}</h3>${has?`<div class="mini">${radar(cur,null,'mini')}</div>`:`<p class="hint0">${tr(UI.noData)}</p>`}</div></aside></div>`+foot();
+ bindHeader(home);
+ app.querySelectorAll('.vault').forEach(b=>b.onclick=()=>brief(+b.dataset.i));
+ $('#bRep').onclick=report}
+
+/* ================= briefing ก่อนเข้าด่าน ================= */
+const ov=$('#ov'),closeOv=()=>{ov.classList.remove('on');FIT=()=>{}};
+ov.onclick=e=>{if(e.target===ov)closeOv()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+function brief(i){const l=LV[i],u=unlocked(i);ov.classList.add('on');
+ ov.innerHTML=`<div class="dlg panel wide" style="--c:var(${l.c})" role="dialog" aria-modal="true"><button class="ib x" id="oX" type="button" aria-label="${tr(UI.close)}">${ICON.x}</button>
+ <div style="display:flex;gap:14px;align-items:center;padding-right:46px">${door(l.c,'','76px')}<div><div class="tag">${l.boss?tr(UI.boss):tr(UI.lv)+' '+(i+1)} · ${tr(UI.book)} ${l.book}</div><h2 class="d">${tr(l.name)}</h2><p class="hint0">${tr(l.d)}</p></div></div>
+ <div class="meta"><span class="chip">${l.n} ${tr(UI.q)}</span><span class="chip">~${l.t} ${tr(UI.min)}</span><span class="chip">${l.boss?'5 skills':tr(SK[l.k].n)}</span></div>
+ <div class="bgrid"><div><h3 class="d" style="margin-top:.8em;font-size:1.05em">${tr(UI.inside)}</h3><ul class="brl">${l.inn.map(x=>`<li>${tr(x)}</li>`).join('')}</ul></div>
+ <div><h3 class="d" style="margin-top:.8em;font-size:1.05em">${tr(UI.rules)}</h3><ul class="brl">${[UI.rule1,UI.rule2,l.boss?UI.ruleB:UI.rule3].map(x=>`<li>${tr(x)}</li>`).join('')}</ul>
+ <div class="smp" style="padding:.5em .75em;border-radius:12px;border:1px dashed var(--c);margin-bottom:.8em;font-size:.92em">${tr(UI.ex)}: ${tr(l.ex)}</div></div></div>
+ ${u?`<button class="btn pri" id="oGo" type="button" style="width:100%">${tr(UI.start)}</button>`:`<p class="err">${tr(i===5?UI.bossLock:UI.locked)}</p>`}</div>`;
+ $('#oX').onclick=closeOv;const g=$('#oGo');if(g){g.onclick=()=>{closeOv();start(i)};g.focus()}
+ const dl=ov.querySelector('.dlg');FIT=()=>fitK(dl,()=>dl.scrollHeight>dl.clientHeight+1);FIT()}
+
+/* ================= เล่น ================= */
+function start(i){const l=LV[i];S={i,l,list:l.boss?bossSet():Array.from({length:l.n},()=>l.g()),k:0,miss:0,hint:0,t0:Date.now(),pen:0,combo:0,best:0,pts:0};
+ clearInterval(tick);if(l.boss)tick=setInterval(()=>{const t=$('#tm');if(t)t.textContent=fmt(elapsed())},1000);show()}
+const elapsed=()=>Math.round((Date.now()-S.t0)/1000)+S.pen;
+function show(keep){const p=S.list[S.k],l=S.l;p.w=p.w||0;p.h=p.h||0;const vals=keep||p.fields.map(()=>'');
+ app.innerHTML=header()+`<div class="pbar" style="--c:var(${l.c})"><button class="btn" id="bBack" type="button">← ${tr(UI.map)}</button><h2 class="d">${tr(l.name)}</h2>
+ <div class="prog">${S.list.map((_,j)=>`<i class="${j<S.k?'done':j===S.k?'now':''}"></i>`).join('')}</div>
+ ${l.boss?`<span class="stat" id="tm">${fmt(elapsed())}</span>`:''}<span class="stat combo" id="cb">${tr(UI.combo)} ×${S.combo}</span><span class="stat" id="pt">${S.pts}</span></div>
+ <div class="card panel" style="--c:var(${l.c})"><div class="qcol"><div class="tag">${F(UI.qof,{a:S.k+1,b:S.list.length})} · ${tr(SK[p.sk].n)}</div><div class="q">${tr(p.q)}</div>
+ <form id="fm" autocomplete="off">${p.fields.map((f,j)=>`<div class="fld"><label for="in${j}">${tr(f.label)}</label><input id="in${j}" value="${esc(vals[j])}" autocapitalize="characters" spellcheck="false" inputmode="${f.base===10?'decimal':'text'}" ${p.solved?'readonly':''}></div>`).join('')}
+ <div class="fb" id="fb" role="status"></div><div class="row"><button class="btn pri" id="go">${p.solved?(S.k<S.list.length-1?tr(UI.next)+' →':tr(UI.seeRes)):tr(UI.go)}</button>
+ <button type="button" class="btn" id="hb" ${p.h>=3||p.solved?'disabled':''}>${tr(UI.hint)} (${p.h}/3)</button><button type="button" class="btn" id="sb" ${p.w>=3&&!p.solved?'':'hidden'}>${tr(UI.showSol)}</button></div></form>
+ <p class="note">${tr(UI.noCalc)}</p></div>
+ <div class="qside">${door(l.c,p.solved?'open':'')}<div class="hints" id="hs" ${p.solved?'hidden':''}>${p.hints.slice(0,p.h).map((h,j)=>`<div class="hint">${tr(UI.hint)} ${j+1}: ${tr(h)}</div>`).join('')}</div>
+ ${p.solved?`<div class="sol"><b>${tr(UI.how)}:</b> ${tr(p.sol)}</div>`:''}</div>
+ </div>`+foot();
+ bindHeader(()=>show(p.fields.map((_,j)=>$('#in'+j).value)));
+ FIT=()=>{const cd=$('.card');fitK(cd,()=>cd.scrollHeight>cd.clientHeight+1||['.qcol','.qside'].some(q=>{const e=$(q);return e&&e.scrollHeight>e.clientHeight+1}))};FIT();
+ $('#bBack').onclick=home;if(!p.solved)$('#in0').focus();else $('#go').focus();
+ $('#hb').onclick=e=>{if(p.h>=3)return;p.h++;S.hint++;S.combo=0;if(l.boss)S.pen+=30;
+  const d=document.createElement('div');d.className='hint';d.innerHTML=`${tr(UI.hint)} ${p.h}: ${tr(p.hints[p.h-1])}`;$('#hs').append(d);
+  e.target.textContent=`${tr(UI.hint)} (${p.h}/3)`;if(p.h>=3)e.target.disabled=true;FIT();$('#cb').textContent=`${tr(UI.combo)} ×0`};
+ $('#sb').onclick=()=>{p.rev=1;done(p,UI.revMsg)};
+ $('#fm').onsubmit=e=>{e.preventDefault();if(p.solved)return next();
+  let all=true,msg=null,note=null;
+  p.fields.forEach((f,j)=>{const inp=$('#in'+j),r=check(f,inp.value);inp.classList.remove('ok','bad');
+   if(r.e){all=false;if(!msg)msg=UI.fill;return}
+   if(r.ok){inp.classList.add('ok');if(r.note)note=r.note}else{all=false;void inp.offsetWidth;inp.classList.add('bad');if(!msg||msg===UI.fill)msg=p.fields.length>1?B(tr(f.label)+': '+tr(r.msg),tr(f.label)+': '+tr(r.msg)):r.msg}});
+  if(all)return done(p,note||pick(UI.okMsg));
+  const fb=$('#fb');fb.className='fb bad';fb.textContent=tr(msg);
+  if(msg!==UI.fill){p.w++;S.miss++;S.combo=0;$('#cb').textContent=`${tr(UI.combo)} ×0`;if(l.boss)S.pen+=10;sBad();
+   const dr=document.querySelector('.card .door');dr.classList.add('spin');setTimeout(()=>dr.classList.remove('spin'),550);if(p.w>=3){$('#sb').hidden=false;FIT()}}}}
+
+function done(p,msg){p.solved=1;const sc=p.rev?0:(!p.w&&!p.h)?1:(p.w+p.h<=1)?.7:.4;p.sc=sc;record(p.sk,sc);
+ if(sc===1){S.combo++;S.best=Math.max(S.best,S.combo)}else S.combo=0;
+ S.pts+=Math.round(sc*100)+(sc===1?20*(S.combo-1):0);
+ if(p.rev)sBad();else sOk();
+ const vals=p.fields.map((_,j)=>$('#in'+j).value);show(vals);
+ const fb=$('#fb');fb.className='fb '+(p.rev?'bad':'ok');fb.textContent=tr(msg)+(sc===1&&S.combo>1?` · ${tr(UI.combo)} ×${S.combo}`:'');
+ p.fields.forEach((_,j)=>$('#in'+j).classList.add('ok'));
+ const dr=document.querySelector('.card .door');dr.classList.remove('open');void dr.offsetWidth;dr.classList.add('open')}
+function next(){if(S.k<S.list.length-1){S.k++;show()}else lvResult()}
+
+/* ================= ผลด่าน ================= */
+function lvResult(){clearInterval(tick);const l=S.l,rev=S.list.filter(p=>p.rev).length,m=S.miss+S.hint+rev*3;
+ const st=m===0?3:m<=3?2:1,o=P.lv[S.i]||{stars:0};o.stars=Math.max(o.stars,st);let rec='';
+ if(l.boss){const t=elapsed();if(!rev&&(!o.best||t<o.best)){rec=tr(UI.newBest);o.best=t}}
+ P.lv[S.i]=o;saveP();sWin();if(st>=2)confetti();
+ const weak=[...new Set(S.list.filter(p=>p.sc<1).map(p=>p.sk))].map(k=>tr(SK[k].n));
+ app.innerHTML=header()+`<section class="res panel" style="--c:var(${l.c})"><div class="reshd">${door(l.c,'open','calc(var(--k,1)*130px)')}<div><div class="tag">${l.boss?tr(UI.boss):tr(UI.lv)+' '+(S.i+1)} · ${tr(l.name)}</div>
+ <div class="big d">${stars(st)}</div><h2 class="d" style="font-size:1.5em;margin-top:6px">${tr(st===3?UI.s3:st===2?UI.s2:UI.s1)}</h2></div></div>
+ <div class="meta"><span class="chip">${tr(UI.pts)} ${S.pts}</span><span class="chip">${tr(UI.combo)} ×${S.best}</span><span class="chip">${tr(UI.miss)} ${S.miss}</span><span class="chip">${tr(UI.hintsU)} ${S.hint}</span>${l.boss?`<span class="chip">${tr(UI.time)} ${fmt(elapsed())}</span>`:''}${rec?`<span class="chip" style="--c:var(--gold)">${rec}</span>`:''}</div>
+ <p>${weak.length?tr(UI.weak)+': '+weak.join(', '):tr(UI.allOk)}</p>
+ <div class="row"><button class="btn pri" id="bA" type="button">${tr(UI.again)}</button>${!l.boss&&unlocked(S.i+1)?`<button class="btn" id="bN" type="button">${tr(UI.nextLv)} →</button>`:''}<button class="btn" id="bR" type="button">${tr(UI.report)}</button><button class="btn" id="bH" type="button">${tr(UI.map)}</button></div></section>`+foot();
+ bindHeader(lvResult);const i=S.i;
+ const rs=$('.res');FIT=()=>fitK(rs,()=>rs.scrollHeight>rs.clientHeight+1);FIT();
+ $('#bA').onclick=()=>start(i);$('#bH').onclick=home;$('#bR').onclick=report;const n=$('#bN');if(n)n.onclick=()=>brief(i+1)}
+
+/* ================= รายงานทักษะ (เรดาร์) ================= */
+function report(){clearInterval(tick);const cur=curScores(),fs=firstScores(),code=makeCode(),st=totalStars();
+ const low=SKK.filter(k=>cur[k]!=null&&cur[k]<75).sort((a,b)=>cur[a]-cur[b]),none=SKK.filter(k=>cur[k]==null);
+ const d=new Date(),ds=d.toLocaleDateString(LANG==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString(LANG==='th'?'th-TH':'en-GB',{hour:'2-digit',minute:'2-digit'});
+ app.innerHTML=header()+`<section class="res panel rep" style="--c:var(--na)"><div class="reshd" style="justify-content:space-between"><div><div class="tag">${tr(UI.repT)}</div><h2 class="d" style="font-size:clamp(24px,3.4vw,34px)">${esc(WHO.name)}</h2>
+ <div class="idcard"><span>${tr(UI.gSid)} <b class="num">${WHO.sid===MASK?tr(UI.teacher):WHO.sid}</b></span><span>${tr(UI.rank)} <b>${tr(rankOf(st))}</b></span><span>${tr(UI.starsT)} <b class="num">${st}/18</b></span><span>${ds}</span></div></div></div>
+ <div class="rgrid"><div class="radar">${radar(cur,fs)}<div class="lg"><span><i style="background:var(--na)"></i>${tr(UI.now)}</span><span><i style="background:var(--mute)"></i>${tr(UI.first)}</span><span><i style="background:var(--gold)"></i>${tr(UI.goal)}</span></div></div>
+ <div class="rx"><h3 class="d" style="font-size:18px">${tr(UI.rx)}</h3>
+ ${low.length||none.length?low.map(k=>`<div class="it"><b>${tr(SK[k].n)} · ${cur[k]}</b><br>${tr(SK[k].rx)}</div>`).join('')+none.map(k=>`<div class="it"><b>${tr(SK[k].n)} · –</b><br>${LANG==='th'?'ยังไม่ได้เล่นทักษะนี้':'Not played yet'}</div>`).join(''):`<div class="it">${tr(UI.rxOk)}</div>`}
+ <h3 class="d" style="font-size:18px;margin-top:6px">${tr(UI.code)}</h3><div class="code" id="rc">${code}</div>
+ <div class="row"><button class="btn" id="bC" type="button">${tr(UI.copy)}</button><button class="btn pri" id="bH" type="button">${tr(UI.map)}</button></div><p class="hint0">${tr(UI.shot)}</p></div></div></section>`+foot();
+ bindHeader(report);$('#bH').onclick=home;
+ const rxe=$('.rx'),rse=$('.res');FIT=()=>fitK(rse,()=>rse.scrollHeight>rse.clientHeight+1||rxe.scrollHeight>rxe.clientHeight+1);FIT();
+ $('#bC').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>toast(tr(UI.copied)),()=>{const r=document.createRange();r.selectNodeContents($('#rc'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Ctrl+C')})}}
+
+/* ================= ตรวจรหัสผล (ผู้สอน) ================= */
+function verify(){ov.classList.add('on');
+ ov.innerHTML=`<div class="dlg panel" role="dialog" aria-modal="true"><button class="ib x" id="oX" type="button" aria-label="${tr(UI.close)}">${ICON.x}</button><h2 class="d">${tr(UI.verify)}</h2>
+ <p class="hint0" style="margin:8px 0">${tr(UI.vHelp)}</p><textarea id="vIn" placeholder="DE1-1234-A80B75C90X60D70-S12-K42"></textarea><button class="btn pri" id="vGo" type="button" style="margin-top:10px">${tr(UI.vGo)}</button><div id="vOut" style="margin-top:12px;overflow-x:auto"></div></div>`;
+ $('#oX').onclick=closeOv;
+ $('#vGo').onclick=()=>{const rows=$('#vIn').value.split(/\s+/).filter(Boolean).map(c=>{const m=c.match(/^(DE1-(\w{4})-A(\d\d)B(\d\d)C(\d\d)X(\d\d)D(\d\d)-S(\d\d))-K(\d\d)$/);
+   const ok=m&&ck(m[1]+SECRET)===m[9];return`<tr><td class="num">${esc(m?m[2]:c.slice(0,14))}</td>${m?[3,4,5,6,7].map(i=>`<td class="num">${+m[i]}</td>`).join('')+`<td class="num">${+m[8]}</td>`:'<td colspan="6">—</td>'}<td style="color:var(${ok?'--ok':'--bad'});font-weight:600">${tr(ok?UI.valid:UI.invalid)}</td></tr>`});
+  $('#vOut').innerHTML=`<table><thead><tr><th>ID</th>${SKK.map(k=>`<th>${tr(SK[k].s)}</th>`).join('')}<th>★</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table>`}}
+
+window.__T={S:()=>S,genA,genB,genC,genX,genD,check,parseB,toB,R,eq,bossSet,makeCode,ck};
+document.documentElement.lang=LANG;
+if(WHO){loadP();home()}else{WHO=null;app.innerHTML=header().replace(/<button class="who"[\s\S]*?<\/button>/,'')+foot();bindHeader(()=>gate());gate()}
+}
+</script>
+</body>
+</html>

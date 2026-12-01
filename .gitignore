@@ -1,0 +1,8 @@
+# ไม่ขึ้น repo: เฉลยผู้สอน ใบงาน ต้นฉบับ และไฟล์ทำงาน
+_teacher/
+ref topic/
+*.png
+*.MD
+Digital_Escape_CH1_v*.html
+_mockup/
+_upload_github/
